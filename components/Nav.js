@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { api } from '@/lib/client';
+import ThemeToggle from '@/components/ThemeToggle';
 
 export default function Nav() {
   const path = usePathname();
@@ -20,12 +21,15 @@ export default function Nav() {
     <header className="top">
       <div className="topbar">
         <span className="brand">Family Closet</span>
-        {me && (
-          <span className="who">
-            <button className="linkbtn" onClick={switchProfile}>{me.name}: switch</button>
-            <button className="linkbtn" onClick={logout}>Log out</button>
-          </span>
-        )}
+        <span className="who">
+          {me && (
+            <>
+              <button className="linkbtn" onClick={switchProfile}>{me.name}: switch</button>
+              <button className="linkbtn" onClick={logout}>Log out</button>
+            </>
+          )}
+          <ThemeToggle />
+        </span>
       </div>
       <nav className="tabs">
         {links.map(([href, label]) => (

@@ -2,6 +2,7 @@
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { api } from '@/lib/client';
+import ThemeToggle from '@/components/ThemeToggle';
 
 export default function Profiles() {
   const r = useRouter();
@@ -30,6 +31,10 @@ export default function Profiles() {
   if (members.length === 0) {
     return (
       <main className="wrap narrow">
+        <div className="page-top">
+          <span className="brand">Family Closet</span>
+          <ThemeToggle />
+        </div>
         <div className="rail" aria-hidden />
         <h1 className="h1">Start with a parent.</h1>
         <p className="muted">Parents can see every closet. Their PIN keeps children out of the parents’ clothes. You can add everyone else next.</p>
@@ -45,6 +50,10 @@ export default function Profiles() {
 
   return (
     <main className="wrap narrow">
+      <div className="page-top">
+        <span className="brand">Family Closet</span>
+        <ThemeToggle />
+      </div>
       <div className="rail" aria-hidden />
       <h1 className="h1">Who’s using the closet?</h1>
       <div className="people">

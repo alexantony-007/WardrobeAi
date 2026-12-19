@@ -2,6 +2,7 @@
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { api } from '@/lib/client';
+import ThemeToggle from '@/components/ThemeToggle';
 
 export default function Login() {
   const r = useRouter();
@@ -21,6 +22,10 @@ export default function Login() {
 
   return (
     <main className="wrap narrow">
+      <div className="page-top">
+        <span className="brand">Family Closet</span>
+        <ThemeToggle />
+      </div>
       <div className="rail" aria-hidden />
       <h1 className="h1">Every outfit your family owns, on one screen.</h1>
       <p className="muted">Photograph clothes once. The closet cleans up the photos, sorts them, and suggests what to wear.</p>
