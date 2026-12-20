@@ -2,6 +2,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import Nav from '@/components/Nav';
+import InstallPrompt from '@/components/InstallPrompt';
 import { api, colorsOf } from '@/lib/client';
 
 export default function Closet() {
@@ -36,6 +37,7 @@ export default function Closet() {
     <>
       <Nav />
       <main className="wrap">
+        <InstallPrompt />
         {err && <p className="err" role="alert">{err}</p>}
         {!d ? <p className="muted">Loading…</p> : (
           <>
@@ -95,8 +97,8 @@ export default function Closet() {
                 </select>
               </label>
             )}
-            <div className="row">
-              <button className="btn" onClick={save}>Save changes</button>
+            <div className="sheet-actions">
+              <button className="btn primary-action" onClick={save}>Save changes</button>
               <button className="btn ghost" onClick={() => setEdit(null)}>Close</button>
               <button className="btn danger" onClick={remove}>Remove</button>
             </div>

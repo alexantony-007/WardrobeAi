@@ -78,7 +78,7 @@ export default function Add() {
   return (
     <>
       <Nav />
-      <main className="wrap">
+      <main className={`wrap ${phase === 'review' ? 'has-sticky' : ''}`}>
         {err && <p className="err" role="alert">{err}</p>}
         {!d ? <p className="muted">Loading…</p> : phase === 'pick' && (
           <>
@@ -106,14 +106,14 @@ export default function Add() {
             )}
             <p className="muted small">You can change the owner of any single item before saving.</p>
 
-            <div className="row">
+            <div className="pick-actions">
               <label className="btn">Choose photos<input type="file" accept="image/*" multiple hidden onChange={onFiles} /></label>
               <label className="btn ghost">Take a photo<input type="file" accept="image/*" capture="environment" hidden onChange={onFiles} /></label>
             </div>
             {items.length > 0 && (
               <>
                 <div className="thumbs">{items.map((x) => <img key={x.key} src={x.preview} alt="" />)}</div>
-                <button className="btn" onClick={run}>Clean up {items.length} {items.length === 1 ? 'photo' : 'photos'}</button>
+                <button className="btn full-mobile" onClick={run}>Clean up {items.length} {items.length === 1 ? 'photo' : 'photos'}</button>
               </>
             )}
           </>

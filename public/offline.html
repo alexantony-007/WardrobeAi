@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0F1524" />
+  <title>Offline · Family Closet</title>
+  <style>
+    :root { --bg: #EDF0F4; --card: #FFFFFF; --ink: #16203B; --muted: #4B5670; --brass: #A9803F; --on-ink: #FFFFFF; }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg: #0F1524; --card: #182035; --ink: #EDF1F8; --muted: #A6B2C9; --brass: #CFA35B; --on-ink: #101728; }
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; background: var(--bg); color: var(--ink); font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; display: grid; place-items: center; padding: 24px; }
+    .box { max-width: 360px; width: 100%; background: var(--card); border-radius: 18px; padding: 28px 22px; text-align: center; box-shadow: 0 12px 32px rgba(0,0,0,.18); }
+    .rail { height: 4px; border-radius: 4px; background: var(--brass); margin: 0 auto 20px; width: 72px; }
+    h1 { font-size: 22px; margin: 0 0 8px; }
+    p { color: var(--muted); font-size: 15px; line-height: 1.5; margin: 0 0 22px; }
+    button { width: 100%; min-height: 48px; border-radius: 12px; border: 0; background: var(--ink); color: var(--on-ink); font-weight: 600; font-size: 16px; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <main class="box">
+    <div class="rail" aria-hidden="true"></div>
+    <h1>You’re offline</h1>
+    <p>Reconnect to the internet to open your family closet and load outfits.</p>
+    <button type="button" onclick="location.reload()">Try again</button>
+  </main>
+</body>
+</html>

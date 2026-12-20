@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { api } from '@/lib/client';
 import ThemeToggle from '@/components/ThemeToggle';
+import InstallPrompt from '@/components/InstallPrompt';
 
 export default function Login() {
   const r = useRouter();
@@ -42,6 +43,9 @@ export default function Login() {
         {err && <p className="err" role="alert">{err}</p>}
         <button className="btn" disabled={busy}>{busy ? 'One moment…' : mode === 'login' ? 'Log in' : 'Create closet'}</button>
       </form>
+      <div style={{ marginTop: 24 }}>
+        <InstallPrompt />
+      </div>
     </main>
   );
 }

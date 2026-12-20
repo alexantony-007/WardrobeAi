@@ -37,7 +37,7 @@ export default function Stylist() {
         <form className="stack" onSubmit={ask}>
           <label className="field">Occasion<input value={event} onChange={(e) => setEvent(e.target.value)} placeholder="Dinner with friends, warm evening" required /></label>
           <div className="chips">{EVENTS.map((x) => <button type="button" key={x} className="chip small" onClick={() => setEvent(x)}>{x}</button>)}</div>
-          <button className="btn" disabled={busy || !d}>{busy ? 'Choosing outfits…' : 'Suggest outfits'}</button>
+          <button className="btn full-mobile" disabled={busy || !d}>{busy ? 'Choosing outfits…' : 'Suggest outfits'}</button>
         </form>
         {err && <p className="err" role="alert">{err}</p>}
         {res?.note && <p className="muted">{res.note}</p>}
